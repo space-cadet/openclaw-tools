@@ -1,12 +1,12 @@
 # Session Cache
 
 *Created: 2026-08-14 17:35:37 IST*
-*Last Updated: 2026-09-18 23:45 IST*
+*Last Updated: 2026-11-13 16:55:16 IST*
 
 ## Current Session
-**Started**: 2026-09-18 20:22 IST
-**Focus Task**: T16 + mem-scan remediation (registry restoration)
-**Session File**: `sessions/2026-09-18-evening.md`
+**Started**: 2026-11-13 16:39 IST
+**Focus Task**: T10 — Codex cached-input accounting fix and ClawHub status check
+**Session File**: `sessions/2026-11-13-afternoon.md`
 
 ## Overview
 - Active Tasks: 5 (T2, T10, T11, T13, T14) | Completed: 12 | Total: 17
@@ -16,10 +16,11 @@
 - Last Task Focus: T16
 
 ## Session History
-1. `sessions/2026-09-18-evening.md` - T16 token-usage 9.x fix + INFRA-11 close
-2. `sessions/2026-09-02-afternoon.md` - T14 Luna thinking benchmark
-3. `sessions/2026-08-23-afternoon.md` - T13 context-degradation record
-3. `sessions/2026-08-14-evening.md` - Token-usage audit and work plan
+1. `sessions/2026-11-13-afternoon.md` - T10 Codex cached-input correction and ClawHub status check
+2. `sessions/2026-09-18-evening.md` - T16 token-usage 9.x fix + INFRA-11 close
+3. `sessions/2026-09-02-afternoon.md` - T14 Luna thinking benchmark
+4. `sessions/2026-08-23-afternoon.md` - T13 context-degradation record
+5. `sessions/2026-08-14-evening.md` - Token-usage audit and work plan
 
 ## Active Tasks
 
@@ -91,7 +92,7 @@ The direct parser supports more formats than the SQLite importer. The two paths 
 4. ✅ Finished date handling, CLI flags, and cache totals.
 5. ✅ Finished model-aware cron pricing.
 6. ✅ Finished comparison tests and release metadata.
-7. ✅ Submit v2.4.0 to ClawHub; review is pending.
+7. ✅ Published baseline is now v2.5.1 on ClawHub; the 2026-11-13 Codex accounting correction is local and unpublished.
 
 #### Working State
 No code changes are planned beyond the token-usage skill. Keep notes short and clear.

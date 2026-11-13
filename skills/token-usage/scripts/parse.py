@@ -330,11 +330,16 @@ def parse_session_file(path):
                         info = payload.get("info") or {}
                         usage = info.get("last_token_usage") or {}
                         if usage:
+                            # Codex input_tokens is total prompt input, including
+                            # the cached subset. Keep billed uncached input and
+                            # cache reads disjoint in the normalized report.
+                            cached = usage.get("cached_input_tokens", 0) or 0
+                            prompt = usage.get("input_tokens", 0) or 0
                             yield (
                                 msg.get("timestamp", ""),
                                 codex_model or "openai/gpt-5.6-luna",
                                 {
-                                    "input": usage.get("input_tokens", 0),
+                                    "input": max(prompt - cached, 0),
                                     "output": usage.get("output_tokens", 0),
                                     "cacheRead": usage.get("cached_input_tokens", 0),
                                     "cacheWrite": usage.get("cache_write_input_tokens", 0),
@@ -505,7 +510,7 @@ def format_report(by_day, by_session, pricing=None, costs=False):
         day_total = {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "messages": 0, "cost": 0.0}
         for model in sorted(by_day[day].keys()):
             u = by_day[day][model]
-            usage_for_cost = {"input": u["input"], "output": u["output"], "cacheRead": 0, "cacheWrite": 0}
+            usage_for_cost = {"input": u["input"], "output": u["output"], "cacheRead": u["cacheRead"], "cacheWrite": u["cacheWrite"]}
             c = estimate_cost(usage_for_cost, model, pricing) if (costs and pricing) else 0.0
             lines.append(f"  {model:30s}  in={u['input']:>10,}  out={u['output']:>8,}  cache={u['cacheRead']:>8,}  msgs={u['messages']:>4}")
             if costs and pricing:
@@ -513,7 +518,7 @@ def format_report(by_day, by_session, pricing=None, costs=False):
             for k in ["input", "output", "cacheRead", "cacheWrite", "messages"]:
                 day_total[k] += u[k]
             day_total["cost"] += c
-            for k in ["input", "output", "messages"]:
+            for k in ["input", "output", "cacheRead", "cacheWrite", "messages"]:
                 total[k] += u[k]
             total["cost"] += c
         lines.append(f"  {'Day total':30s}  in={day_total['input']:>10,}  out={day_total['output']:>8,}  cache={day_total['cacheRead']:>8,}  msgs={day_total['messages']:>4}")
@@ -546,7 +551,7 @@ def format_process_report(by_process, pricing=None, costs=False):
         if process != cur_process:
             cur_process = process
             lines.append(f"{process}")
-        usage_for_cost = {"input": u["input"], "output": u["output"], "cacheRead": 0, "cacheWrite": 0}
+        usage_for_cost = {"input": u["input"], "output": u["output"], "cacheRead": u.get("cacheRead", 0), "cacheWrite": u.get("cacheWrite", 0)}
         c = estimate_cost(usage_for_cost, model, pricing) if (costs and pricing) else 0.0
         cost_str = f"  ${c:.4f}" if costs else ""
         lines.append(f"  {model:<42} {u['messages']:>5} {u['input']:>11,} {u['output']:>9,}{cost_str}")
@@ -618,7 +623,7 @@ def to_json(by_day, by_session, pricing=None):
         for model, u in models.items():
             d = dict(u)
             if pricing:
-                usage_for_cost = {"input": u["input"], "output": u["output"], "cacheRead": 0, "cacheWrite": 0}
+                usage_for_cost = {"input": u["input"], "output": u["output"], "cacheRead": u["cacheRead"], "cacheWrite": u["cacheWrite"]}
                 d["estimated_cost_usd"] = round(estimate_cost(usage_for_cost, model, pricing), 6)
             out["days"][day][model] = d
     for sid, s in by_session.items():

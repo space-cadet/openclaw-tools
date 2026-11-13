@@ -1,6 +1,10 @@
 # Active Context: openclaw-tools
 
-## Current Focus: T16 Token-Usage 9.x Version Awareness + SQLite Fix (2026-09-18)
+## Current Focus: T10 Token-Usage Provider Consistency — Codex Cache Accounting (2026-11-13)
+
+The direct parser now subtracts Codex cached input from its inclusive `input_tokens` field and reports cache reads separately. OpenClaw session input/cache fields remain unchanged. The Nov 12 report was rerun; ClawHub v2.5.1 is currently latest, so this local correction is not yet published.
+
+## Previous Focus: T16 Token-Usage 9.x Version Awareness + SQLite Fix (2026-09-18)
 
 T16 fixes the nightly report returning 0 tokens after the 9.x upgrade. Four compounding bugs: stale version detection (read Node v22 package.json instead of v24.21.0), macOS SQLite URI mode failure on temp files, timestamp `Z`-suffix mismatch between SQLite and local IST boundaries, and no mtime pre-filter (scanned all 5,600+ stale JSONL files). All fixed and verified — `--today` now returns 855K input / $2.43.
 
@@ -23,13 +27,13 @@ T13 records a repeatable cross-instance failure near 130k reported context. Rema
 
 T11 is in planning. The design separates a direct provider probe from an optional OpenClaw-mediated harness, records every attempt in provider/model-agnostic JSONL, suppresses per-call notifications, and reserves hourly/four-hourly aggregate reports for user-facing delivery. It follows the existing cron-management maintenance flag and naming conventions.
 
-T10 remains complete in code; ClawHub review remains pending.
+The original T10 v2.4.0 code block is complete. T10 was resumed on 2026-11-13 for the Codex cached-input correction; ClawHub latest is v2.5.1 and this local correction remains unpublished.
 
 The silent `availability-probe-openclaw` command cron is currently disabled after the diagnostic run. It is managed through `cronctl`; the CLI compatibility fix is pushed in `aa77518`. The reusable runner is pushed in `bd566ee`; local JSONL runtime data is intentionally untracked. T11 remains active for aggregate reporting.
 
 The repository has two distinct result families: operational availability events in `data/model-availability/` and older task-capability benchmark artifacts in `tests/model-benchmarks/` and `kimi-benchmarks/`. Keep their raw schemas separate. A future derived `results/` layer should provide separate availability and capability aggregates plus an index.
 
-The v2.4.0 code block is complete and pushed in commit `0371753`. ClawHub accepted the release for publication, but it is still pending review. The live latest tag remains 2.3.0 for now.
+Historical release note (2026-08-14): v2.4.0 was accepted for publication while review was pending. ClawHub now lists v2.5.1 as latest (checked 2026-11-13); the current Codex cache-accounting correction remains local and unpublished.
 
 The direct parser and SQLite importer now use the same parser. T10 also fixed provider pricing, cache totals, date grouping, CLI windows, and cron reports.
 

@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | **Name** | token-usage |
-| **Version** | v2.5.1 |
+| **Version** | v2.5.2 |
 | **One-liner** | Track, aggregate, and report OpenClaw token usage and costs across sessions. |
 
 ## Trigger
@@ -19,6 +19,11 @@
 2. **SQLite Database (`ingest.py` + `report.py`)** — Optional. Incremental ingestion, long-term retention, SQL queries.
 
 ## Key Commands
+
+## New in v2.5.2 — Codex Cache Accounting
+- **No more cached-input double count:** subtracts cached tokens from Codex prompt input before reporting uncached input.
+- **Cache shown separately:** cache reads remain visible in totals and are passed to cost estimation when a cache rate is configured.
+- **Metric clarified:** per-turn totals represent processing volume; repeated context is counted again, so it is not unique user text.
 
 ### Direct Parser (Recommended)
 ```bash
@@ -175,7 +180,7 @@ Output:
                                 est. $0.7128
 ```
 
-> Important: The system sums `input + output` tokens only. `totalTokens` includes `cacheRead` which would overcount if summed across messages.
+> **Metric note:** Reports sum uncached input + output per turn. Prompt context repeated on later turns is counted again, so this is processing volume rather than unique text typed. Codex `input_tokens` includes cached input; the parser subtracts that cached subset and reports it separately. OpenClaw usage records already separate input and cache.
 
 ## Session File Management
 

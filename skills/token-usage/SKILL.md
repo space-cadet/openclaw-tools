@@ -95,9 +95,9 @@ Costs are approximate. Cache read/write pricing applied when available.
 
 ## Important: What "Total" Means
 
-The script reports **input + output tokens** as the usage metric. This is the actual new token consumption per turn.
+The script reports **uncached input + output tokens** as the usage metric. These are summed per turn, so prompt context repeated on later turns is counted again as processing volume; this is not unique text supplied by the user.
 
-The `totalTokens` field in session files includes `cacheRead` (cached context window), which gets re-counted at every turn. Summing `totalTokens` across messages would massively overcount — a 10K context used for 100 turns would appear as 1M tokens. The script avoids this by only summing `input` and `output`.
+For Codex rollout events, `input_tokens` includes cached prompt tokens; the parser subtracts `cached_input_tokens` before reporting `input`, and reports cached reads separately. OpenClaw usage records already report input and cache separately. The `totalTokens` field can include cached context; do not add it to the reported input. Cost estimates apply separate input and cache rates where available.
 
 ## Output Locations
 
@@ -108,6 +108,6 @@ The `totalTokens` field in session files includes `cacheRead` (cached context wi
 ## Limitations
 
 - OpenClaw records are parsed from `message.usage`; Codex rollouts are parsed from `payload.info.last_token_usage` in `token_count` events
-- `input + output` is the new-usage metric; Codex cached input is reported separately as `cacheRead`
+- `uncached input + output` is per-turn processing volume, not unique/new user text; cache reads are separate
 - Historical sessions before JSONL format are not supported
 - Costs are estimates; actual billing may differ

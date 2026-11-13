@@ -1,9 +1,28 @@
 # Edit History
 
 *Created: 2026-09-02 18:52 IST*
-*Last Updated: 2026-09-18 23:45:00 IST*
+*Last Updated: 2026-11-13 16:55:16 IST*
+
+### 2026-11-13
+
+#### 16:55:16 IST - T10: Record Codex cached-input accounting fix
+- Modified `skills/token-usage/scripts/parse.py` - Subtract cached prompt tokens from Codex input totals and keep cache reads separate; preserve OpenClaw field semantics.
+- Modified `skills/token-usage/SKILL.md` - Clarify per-turn processing-volume meaning and Codex/OpenClaw cache-field differences.
+- Modified `memory-bank/tasks/T10.md` - Record parser correction, rerun totals, and current publication status.
+- Modified `memory-bank/implementation-details/token-usage.md` - Document normalized fields, rerun totals, cost limitation, and ClawHub status.
+- Modified `memory-bank/tasks.md` - Update last-updated timestamp.
+- Modified `memory-bank/activeContext.md` - Set T10 cache accounting as current focus.
+- Modified `memory-bank/progress.md` - Record T10 correction and rerun.
+- Modified `memory-bank/session_cache.md` - Record current session and T10 work.
+- Created `memory-bank/sessions/2026-11-13-afternoon.md` - Record task results and registry status.
 
 ### 2026-09-18
+
+#### 23:45:00 IST - T16: Memory bank remediation — restored T1-T9 task files, regenerated edit_history
+- Created `memory-bank/tasks/T1.md` through `memory-bank/tasks/T9.md` - Reconstructed from inline Task Details in tasks.md (original files lost); registry rows pointed to nonexistent files since repo-setup phase
+- Modified `memory-bank/tasks.md` - Relabeled duplicate/mislabeled "## T14: Token-Usage Parser" section to T15; added missing "## T13" heading for orphaned bullet block; stamped Last Updated
+- Modified `memory-bank/edit_history.md` - REGENERATED as generated view from edits/ chunks (21 entries, 11 dates); previous version had a hand-edited diff-style line violating the generated-view rule
+- Modified `memory-bank/session_cache.md` - Refreshed counts (5 active / 12 completed / 17 total) and focus task
 
 #### 22:56:00 IST - T16: mem-update skill merge + ClawHub curation
 - Modified `skills/mem-update/SKILL.md` - Merged mb-text-workflow into mem-update (kept project-repo awareness Step 0A + correct §6.5 edit-chunk handling). 91 → 223 lines.
@@ -17,7 +36,6 @@
 #### 18:50 IST - T14: Update knowledge layer and task-spec after T2 results
 - Modified `memory-bank/implementation-details/thinking-benchmarks.md` - Added preliminary findings section with cautious interpretation ("observation, not evidence")
 - Modified `tests/thinking-benchmarks/task-spec.md` - Marked T2 as partially complete; added preliminary results table
-- Validated `tests/thinking-benchmarks/results.json` - Confirmed valid JSON via python3 -m json.tool
 
 #### 18:40 IST - T14: T2 pivot force results
 - Modified `tests/thinking-benchmarks/results.json` - Added T2 results for low/medium/high
@@ -141,73 +159,28 @@
 - Modified `memory-bank/activeContext.md` - Set the current focus to T10.
 - Modified `memory-bank/progress.md` - Added the audit to current progress.
 
-### 2026-07-28
-
-#### 03:45:00 IST - T9: Import mem-* skills from .agents
-
-- Action `skills/mem-update/SKILL.md` - Created: Enhanced v6.12 compliance with project-repo awareness (Step 0)
-- Action `skills/mem-scan/SKILL.md` - Created: Multi-repo deep scan for task analysis
-- Action `skills/mem-format/SKILL.md` - Created: Template compliance validation
-- Action `skills/mem-load/SKILL.md` - Created: Context loading utility
-- Action `skills-registry.json` - Updated: Added 4 new mem-* skills (25 total)
-- Action `memory-bank/activeContext.md` - Updated: Recorded T9 completion
-- Action `memory-bank/tasks.md` - Updated: Added T9 task entry
-
-**Problem**: `mb-text-workflow` defaulted to workspace memory-bank without checking project repos. Caused T35c to be created in wrong location.
-
-**Solution**: Imported `mem-update` from `~/.agents/skills/` with Step 0 (multi-repo scan). Prevents duplicate tasks across workspace and project repos.
-
 ### 2026-07-23
 
 #### 11:02 IST - T5: Multi-source pricing updater + model registry
-
-**Actions:**
 - Created `update-pricing.py` — fetches model pricing from OpenRouter API (342 models) and Moonshot direct docs
 - Created `registry.json` — model metadata with availability, provider, context windows, alternative pricing
-- Fixed `parse.py` None cache pricing bug (TypeError in estimate_cost)
 - Updated weekly cron to refresh pricing before report generation
 - Updated `pricing.json` with Moonshot-direct rates (CNY→USD conversion at 7.2)
-
-**Key findings:**
-| Model | Moonshot Direct | OpenRouter | Diff |
-|-------|----------------|------------|------|
-| K2.6 | $0.90/M | $0.68/M | OR cheaper |
-| K2.7 | $0.90/M | — | — |
-| K2.7-code | $0.90/M | $0.82/M | +9% |
-| K3 | $2.78/M | $3.00/M | +8% |
-
-**Files modified:**
-- `skills/token-usage/scripts/update-pricing.py` (new)
-- `skills/token-usage/scripts/registry.json` (new)
-- `skills/token-usage/scripts/parse.py` (bugfix)
-- `skills/token-usage/scripts/pricing.json` (updated)
-
-**Commit:** `37f65af`
 
 ### 2026-07-21
 
 #### 12:08:00 IST - Documented agent-knowledge ClawHub skill in repo
 - Created `skills/knowledge/SKILL.md` — Documented the `agent-knowledge` skill from ClawHub (ianderrington) with usage, data model, and QMD integration
 - Modified `README.md` — Added `knowledge` *(ClawHub)* to Memory & Knowledge Management skills index
-- Audit found 5 installed ClawHub skills; all already documented except agent-knowledge
 
 ### 2026-07-17
 
 #### 23:55 IST - T7: K3 Benchmark Results
-
-**Actions:**
 - Created `tests/kimi-benchmarks/k3/interpreter.py` — K3's LISP interpreter (perfect score)
 - Created `tests/kimi-benchmarks/k3/results.md` — full benchmark report
 - Updated `memory-bank/tasks.md` — added T7 task
 - Updated `memory-bank/progress.md` — logged T7 completion
 - Updated `memory-bank/activeContext.md` — current status
-
-**Results:**
-- LISP Interpreter: 14/14 (100%) — K3 significantly outperforms K2.7 (10/11) and K2.6 (8/11)
-- Subagent tests: 4/5 PASS — all direct spawning works; nested subagents blocked by runtime guardrail
-
-**Key Finding:**
-K3 is a better coder than both K2.7 and K2.6. The model override mechanism works (spawn accepted with model parameter), but K2.7 children abort when nested — this is expected runtime behavior preventing runaway subagent chains.
 
 ### 2026-07-16
 

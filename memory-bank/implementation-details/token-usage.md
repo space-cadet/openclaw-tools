@@ -2,6 +2,13 @@
 
 *Last Updated: 2026-08-14 17:35:37 IST*
 
+## Update — 2026-11-13
+
+- Codex rollout `input_tokens` includes cached prompt tokens. `parse.py` now subtracts `cached_input_tokens` for the uncached-input field and reports cache reads separately. OpenClaw message records already expose input and cache separately and are not normalized this way.
+- Per-turn uncached input plus output measures processing volume; repeated prompt context on later turns is counted again, so it is not unique user-provided text.
+- Rerun for 2026-11-12: 2,906,738 uncached input, 152,831 output, 39,854,976 cache reads, 1,317 messages. Estimated cost was $0.7647 and omitted cache-read charges because GPT-5.6 Luna has no configured cache-read price.
+- The local repo/live skill change is not published. ClawHub currently lists v2.5.1 as latest (checked 2026-11-13).
+
 ## Current Design
 
 The skill has two paths:
@@ -60,7 +67,7 @@ Compare direct and SQLite totals for every fixture.
 - Added tests for an OpenClaw record and a Codex record.
 - Confirmed the earlier Luna session still totals 214,888 new tokens.
 
-The main code block is complete. ClawHub accepted v2.4.0 and is reviewing it; latest remains 2.3.0 until review finishes.
+The original v2.4.0 code block was complete. That release history is superseded: ClawHub currently lists v2.5.1 as latest (checked 2026-11-13). The Codex cache-accounting correction recorded above is a local change and has not been published.
 ## v2.4.0 status (2026-08-14)
 
 The code work for this block is complete and is in commit `0371753`.

@@ -1,5 +1,13 @@
 # Token Usage Tracker
 
+> **v2.5.2 fixes Codex input overcounting.** Codex `input_tokens` includes cached prompt tokens, so older reports could show cached tokens as ordinary input and then list them again under cache. The parser now reports uncached input and cache reads separately. This correction applies to Codex rollout records; OpenClaw session usage fields were already separate. Per-turn totals measure processing volume, not unique text typed, because repeated prompt context is counted again on later turns.
+
+## Release Notes — v2.5.2
+
+- Fixed Codex rollout accounting by subtracting `cached_input_tokens` from inclusive `input_tokens` before reporting uncached input.
+- Kept cache reads separate in report totals and cache-aware cost calculations.
+- Clarified that summed per-turn input is processing volume, not unique user-provided text.
+
 Parse OpenClaw and Codex session files to extract token usage, aggregate by date/model/session type, and generate cost reports across providers. Works across OpenClaw storage eras — pre-9.x JSONL, 9.x SQLite, and transitional mixed storage.
 
 ## When to Use
@@ -91,7 +99,7 @@ Edit `scripts/pricing.json` to add/update model pricing. Format:
 ```json
 {
   "kimi/k2.7": {"input": 0.50, "output": 2.00, "cache_read": 0.10, "cache_write": 0.50},
-  "openai/gpt-5.6-luna": {"input": 0.20, "output": 1.20, "cache_read": 0.02, "cache_write": 0}
+  "openai/gpt-5.6-luna": {"input": 0.20, "output": 1.20, "cache_read": null, "cache_write": null}
 }
 ```
 

@@ -1,5 +1,10 @@
 # Progress: openclaw-tools Reorganization
 
+## T10 update (2026-11-13)
+- Normalized Codex rollout input by subtracting cached prompt tokens; OpenClaw usage handling remains unchanged.
+- Reran the Nov 12 report: 2,906,738 uncached input, 152,831 output, 39,854,976 cache reads, 1,317 messages.
+- Cache-read cost was not included because no GPT-5.6 Luna cache price is configured. ClawHub latest is v2.5.1; this local change is unpublished.
+
 ## Completed (2026-09-18)
 
 ### T16: Token-Usage Parser — 9.x Version Awareness + SQLite Migration Fix
