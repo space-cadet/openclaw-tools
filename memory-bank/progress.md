@@ -1,5 +1,13 @@
 # Progress: openclaw-tools Reorganization
 
+## Completed (2026-12-07)
+
+### T17: Cross-Agent Global Skills Consolidation & Cleanup
+- Consolidated 27 shared skills in `~/.agents/skills/` and registered them in Antigravity via `~/.gemini/config/skills.json`.
+- Copied 9 Codex skills (`sci-figure/skill.md` normalized to `SKILL.md`), audited skill usage across Codex/Antigravity/Claude, and exported `~/code/skills.zip`.
+- Verified 0 overlap with `~/.codex/skills/` and removed Claude Desktop's `synced/` cache so Codex and OpenCode no longer show `/synced/...` duplicates.
+- See [T17 details](tasks/T17.md).
+
 ## T10 update (2026-11-13)
 - Normalized Codex rollout input by subtracting cached prompt tokens; OpenClaw usage handling remains unchanged.
 - Reran the Nov 12 report: 2,906,738 uncached input, 152,831 output, 39,854,976 cache reads, 1,317 messages.

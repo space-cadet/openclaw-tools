@@ -1,22 +1,23 @@
 # Session Cache
 
 *Created: 2026-08-14 17:35:37 IST*
-*Last Updated: 2026-11-13 16:55:16 IST*
+*Last Updated: 2026-12-07 21:12:00 IST*
 
 ## Current Session
-**Started**: 2026-11-13 16:39 IST
-**Focus Task**: T10 — Codex cached-input accounting fix and ClawHub status check
-**Session File**: `sessions/2026-11-13-afternoon.md`
+**Started**: 2026-12-07 21:12 IST
+**Focus Task**: T17 — Cross-Agent Global Skills Consolidation & Cleanup
+**Session File**: `sessions/2026-12-07-night.md`
 
 ## Overview
-- Active Tasks: 5 (T2, T10, T11, T13, T14) | Completed: 12 | Total: 17
+- Active Tasks: 5 (T2, T10, T11, T13, T14) | Completed: 13 | Total: 18
 - Paused Tasks: 0
-- Last Session: `sessions/2026-09-02-afternoon.md`
-- Current Period: evening
-- Last Task Focus: T16
+- Last Session: `sessions/2026-11-13-afternoon.md`
+- Current Period: night
+- Last Task Focus: T17
 
 ## Session History
-1. `sessions/2026-11-13-afternoon.md` - T10 Codex cached-input correction and ClawHub status check
+1. `sessions/2026-12-07-night.md` - T17 cross-agent global skills consolidation and cleanup
+2. `sessions/2026-11-13-afternoon.md` - T10 Codex cached-input correction and ClawHub status check
 2. `sessions/2026-09-18-evening.md` - T16 token-usage 9.x fix + INFRA-11 close
 3. `sessions/2026-09-02-afternoon.md` - T14 Luna thinking benchmark
 4. `sessions/2026-08-23-afternoon.md` - T13 context-degradation record

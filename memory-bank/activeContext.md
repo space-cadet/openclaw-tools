@@ -1,6 +1,10 @@
 # Active Context: openclaw-tools
 
-## Current Focus: T10 Token-Usage Provider Consistency — Codex Cache Accounting (2026-11-13)
+## Current Focus: T17 Cross-Agent Global Skills Consolidation & Cleanup (2026-12-07)
+
+Shared personal skills are consolidated in `~/.agents/skills/` (27 skills) and registered in Antigravity via `~/.gemini/config/skills.json`. Nine Codex skills were copied over (with `sci-figure/skill.md` normalized to `SKILL.md`), 0 overlap remains with `~/.codex/skills/`, and Claude Desktop's `synced/` cache was removed to clear `/synced/...` duplicates in Codex and OpenCode. A 25-skill archive was exported to `~/code/skills.zip`.
+
+## Previous Focus: T10 Token-Usage Provider Consistency — Codex Cache Accounting (2026-11-13)
 
 The direct parser now subtracts Codex cached input from its inclusive `input_tokens` field and reports cache reads separately. OpenClaw session input/cache fields remain unchanged. The Nov 12 report was rerun; ClawHub v2.5.1 is currently latest, so this local correction is not yet published.
 
