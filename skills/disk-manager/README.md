@@ -2,7 +2,7 @@
 
 **Location:** `skills/disk-manager/`  
 **Category:** System / Monitoring  
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 ## What It Does
 
@@ -17,7 +17,7 @@ Comprehensive VPS disk audit and cleanup system. Goes deeper than basic `df -h` 
 | Inode tracking | No | Yes (`df -i`) |
 | Package ecosystems | npm, pip, docker | **+ apt, pnpm, snap, journal** |
 | Operation logging | No | **Persistent audit trail** |
-| Historical tracking | No | **Memory-bank integration (T78)** |
+| Historical tracking | No | **Memory-bank integration** |
 | Report generation | No | **Markdown reports** |
 | Service impact analysis | No | **Per-process RAM tracking** |
 
@@ -70,10 +70,11 @@ export-ops-report
 - **Always** logs deletions with timestamp, user, size, reason
 - Focuses on caches, temp files, disabled packages first
 - Shows before/after `df -h` for verification
+- Checks running services, hardlinks, unsaved repo work and Nextcloud behavior before deleting (see `SKILL.md`)
 
 ## Integration
 
-- **T78** (memory-bank): Tracks disk usage over time
+- **Memory bank**: The active disk-usage task tracks usage over time
 - **logs/file-operations.log**: Persistent operation audit trail
 - **reference/**: Generated markdown audit reports
 

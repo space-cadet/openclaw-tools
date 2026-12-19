@@ -3,7 +3,7 @@ name: disk-manager
 description: "VPS disk audit and cleanup with persistent operation logging. Deeper than basic disk-check skills."
 metadata:
   keywords: [disk, cleanup, audit, space, usage, vps, maintenance]
-  version: "1.0.0"
+  version: "1.1.0"
   author: "cloudy"
   license: "MIT"
 ---
@@ -41,7 +41,7 @@ Use when the user mentions disk space, cleanup, "running low on space", "disk fu
 3. **Clean** — Execute with logging (see `scripts/cleanup.sh`)
    - Always log operations to `logs/file-operations.log`
    - Show before/after sizes
-   - Update memory-bank task T78
+   - Update the active disk-usage task in the memory bank
 
 4. **Report** — Generate markdown report
    - Save to `reference/vps-disk-usage-YYYY-MM-DD.md`
@@ -54,6 +54,14 @@ Use when the user mentions disk space, cleanup, "running low on space", "disk fu
 - **ALWAYS** show what will be deleted and total size before removing
 - Focus on caches, temp files, disabled packages first
 - Run `df -h` before and after cleanup to verify
+- Log each deletion when it happens, not at the end of the session
+
+## Checks Before Deleting
+
+- **Running services:** before removing `node_modules` or a project folder, check that no service runs from it. Look at `WorkingDirectory` and `ExecStart` in both `systemctl` and `systemctl --user` units.
+- **Hardlinks:** `du` overstates files that are linked elsewhere. Check with `find <path> -type f -links +1`; deleting those frees little or nothing.
+- **Git repos:** look for nested repos, uncommitted and ignored files, stashes, and unpushed commits on every branch. Confirm the remote still exists. Archive anything unique and verify the archive first.
+- **Nextcloud files:** delete with `occ files:delete` as the service user, never `rm`. Treat it as permanent, then check the trash. A connected sync client can also delete the copies on other devices.
 
 ## Key Commands
 
@@ -74,11 +82,10 @@ log-apt-clean
 
 - **Audit report:** `reference/vps-disk-usage-YYYY-MM-DD.md`
 - **Operation log:** `logs/file-operations.log`
-- **Task tracker:** `memory-bank/tasks/T78.md`
+- **Task tracker:** the active disk-usage task in `memory-bank/tasks.md`
 
 ## Related
 
-- **T78** (memory-bank): VPS Disk Usage Audit & Cleanup task
 - **System Info** (ClawHub): Lightweight monitoring (`df -h`, `free -h`)
 - **Temp Cleaner** (ClawHub): Simple temp/cache removal
 - **Netdata**: Real-time monitoring (install separately)
