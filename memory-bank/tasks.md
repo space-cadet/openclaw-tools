@@ -1,7 +1,7 @@
 # Tasks: openclaw-tools Reorganization
 
 *Created: 2026-08-14*
-*Last Updated: 2026-12-07 21:12:00 IST*
+*Last Updated: 2026-12-20 00:50:18 IST*
 
 ## Task Registry
 
@@ -24,6 +24,7 @@
 | T15 | Token-Usage Parser — zstd + Codex/interactive split | ✅ | MEDIUM | 2026-09-16 | T5 | [Details](tasks/T15.md) |
 | T16 | Token-Usage Parser — 9.x Version Awareness + SQLite Fix | ✅ | HIGH | 2026-09-18 | T15, INFRA-6 | [Details](tasks/T16.md) |
 | T17 | Cross-Agent Global Skills Consolidation & Cleanup | ✅ | MEDIUM | 2026-11-26 | T9 | [Details](tasks/T17.md) |
+| T18 | Disk-Manager Pre-Deletion Checks | ✅ | MEDIUM | 2026-12-20 | T3 | [Details](tasks/T18.md) |
 
 ---
 

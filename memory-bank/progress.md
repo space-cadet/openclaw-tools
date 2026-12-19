@@ -1,5 +1,11 @@
 # Progress: openclaw-tools Reorganization
 
+## Completed (2026-12-20)
+
+### T18: Disk-Manager Pre-Deletion Checks
+- Added checks for running services, hardlinks, unsaved repo work and Nextcloud deletion; released as 1.1.0.
+- See [T18 details](tasks/T18.md).
+
 ## Completed (2026-12-07)
 
 ### T17: Cross-Agent Global Skills Consolidation & Cleanup

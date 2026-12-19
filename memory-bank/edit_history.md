@@ -1,7 +1,21 @@
 # Edit History
 
 *Created: 2026-09-02 18:52 IST*
-*Last Updated: 2026-12-07 21:12:00 IST*
+*Last Updated: 2026-12-20 00:55:00 IST*
+
+### 2026-12-20
+
+#### 00:50:18 IST - T18: Record disk-manager pre-deletion checks
+- Modified `skills/disk-manager/SKILL.md` - Added pre-deletion checks and generic task tracking
+- Modified `skills/disk-manager/README.md` - Updated version, safety and integration notes
+- Modified `skills-registry.json` - Set `disk-manager` to 1.1.0
+- Created `memory-bank/tasks/T18.md` - Recorded the task and known limitation
+- Created `memory-bank/sessions/2026-12-20-night.md` - Recorded the session
+- Modified `memory-bank/tasks.md` - Registered T18
+- Modified `memory-bank/activeContext.md` - Set T18 as current focus
+- Modified `memory-bank/progress.md` - Added T18 completion
+- Modified `memory-bank/session_cache.md` - Updated the current session and history
+- Modified `memory-bank/edit_history.md` - Added missing entries from edit chunks
 
 ### 2026-12-07
 
@@ -169,6 +183,22 @@
 - Modified `memory-bank/tasks.md` - Added T10 to the task list.
 - Modified `memory-bank/activeContext.md` - Set the current focus to T10.
 - Modified `memory-bank/progress.md` - Added the audit to current progress.
+
+### 2026-07-28
+
+#### 03:45:00 IST - T9: Import mem-* skills from .agents
+
+- Action `skills/mem-update/SKILL.md` - Created: Enhanced v6.12 compliance with project-repo awareness (Step 0)
+- Action `skills/mem-scan/SKILL.md` - Created: Multi-repo deep scan for task analysis
+- Action `skills/mem-format/SKILL.md` - Created: Template compliance validation
+- Action `skills/mem-load/SKILL.md` - Created: Context loading utility
+- Action `skills-registry.json` - Updated: Added 4 new mem-* skills (25 total)
+- Action `memory-bank/activeContext.md` - Updated: Recorded T9 completion
+- Action `memory-bank/tasks.md` - Updated: Added T9 task entry
+
+**Problem**: `mb-text-workflow` defaulted to workspace memory-bank without checking project repos. Caused T35c to be created in wrong location.
+
+**Solution**: Imported `mem-update` from `~/.agents/skills/` with Step 0 (multi-repo scan). Prevents duplicate tasks across workspace and project repos.
 
 ### 2026-07-23
 

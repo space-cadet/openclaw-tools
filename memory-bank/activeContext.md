@@ -1,6 +1,10 @@
 # Active Context: openclaw-tools
 
-## Current Focus: T17 Cross-Agent Global Skills Consolidation & Cleanup (2026-12-07)
+## Current Focus: T18 Disk-Manager Pre-Deletion Checks (2026-12-20)
+
+`disk-manager` 1.1.0 checks running services, hardlinks, unsaved repo work and Nextcloud behavior before deleting. Its Docker step still deletes stopped containers; see [T18](tasks/T18.md).
+
+## Previous Focus: T17 Cross-Agent Global Skills Consolidation & Cleanup (2026-12-07)
 
 Shared personal skills are consolidated in `~/.agents/skills/` (27 skills) and registered in Antigravity via `~/.gemini/config/skills.json`. Nine Codex skills were copied over (with `sci-figure/skill.md` normalized to `SKILL.md`), 0 overlap remains with `~/.codex/skills/`, and Claude Desktop's `synced/` cache was removed to clear `/synced/...` duplicates in Codex and OpenCode. A 25-skill archive was exported to `~/code/skills.zip`.
 
